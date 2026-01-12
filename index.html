@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tax Pulao – Futuristic Tax AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #05070d;
+      --glass: rgba(255,255,255,0.08);
+      --neon: #00fff0;
+      --neon2: #7c7cff;
+      --text: #e6e9ff;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #0b1230, #02040a 70%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+    }
+    .brand {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--neon);
+      text-shadow: 0 0 12px rgba(0,255,240,0.6);
+    }
+    .signin-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .signin-btn {
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid var(--neon);
+      border-radius: 10px;
+      color: var(--neon);
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0,255,240,0.3);
+    }
+    .signin-form {
+      display: none;
+      gap: 6px;
+    }
+    .signin-form input {
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: white;
+    }
+    .welcome {
+      margin-left: 10px;
+      color: var(--neon2);
+      font-weight: 600;
+    }
+    main {
+      padding: 40px 24px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(0,255,240,0.12), rgba(124,124,255,0.08));
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 0 40px rgba(0,255,240,0.15);
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      margin: 0 0 10px;
+    }
+    .hero p {
+      max-width: 700px;
+      opacity: 0.9;
+    }
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .ai-card {
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 0 30px rgba(124,124,255,0.15);
+    }
+    .ai-card h2 {
+      color: var(--neon);
+      margin-top: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--glass);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+    }
+    th {
+      background: rgba(0,255,240,0.15);
+      color: var(--neon);
+      font-weight: 600;
+    }
+    tr:nth-child(even) td {
+      background: rgba(255,255,255,0.03);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Tax Pulao</div>
+    <div class="signin-area">
+      <button class="signin-btn" onclick="toggleSignIn()">Sign In</button>
+      <div class="signin-form" id="signinForm">
+        <input type="text" id="username" placeholder="Name" />
+        <input type="password" id="password" placeholder="Password" />
+        <button class="signin-btn" onclick="login()">Go</button>
+      </div>
+      <div class="welcome" id="welcome"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Futuristic Tax Intelligence Platform</h1>
+      <p>
+        Tax Pulao blends advanced Tax AI and Income Tax AI to help individuals and
+        firms plan, calculate, and optimize taxes with speed, clarity, and compliance.
+      </p>
+    </section>
+
+    <section class="ai-grid">
+      <div class="ai-card">
+        <h2>Tax AI</h2>
+        <textarea id="taxInput" placeholder="Ask anything about GST, compliance, deductions..." style="width:100%;height:90px;background:rgba(0,0,0,0.4);color:white;border-radius:10px;border:1px solid rgba(255,255,255,0.2);padding:10px;"></textarea>
+        <button class="signin-btn" onclick="runTaxAI()">Run Tax AI</button>
+        <p id="taxOutput" style="margin-top:10px;opacity:0.9"></p>
+      </div>
+      <div class="ai-card">
+        <h2>Income Tax AI</h2>
+        <textarea id="incomeInput" placeholder="Enter income details or tax question..." style="width:100%;height:90px;background:rgba(0,0,0,0.4);color:white;border-radius:10px;border:1px solid rgba(255,255,255,0.2);padding:10px;"></textarea>
+        <button class="signin-btn" onclick="runIncomeAI()">Run Income Tax AI</button>
+        <p id="incomeOutput" style="margin-top:10px;opacity:0.9"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="color: var(--neon2);">Directors & Key Managerial Personnel</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>DIN</th>
+            <th>Director Name</th>
+            <th>Designation</th>
+            <th>Appointment Date</th>
+            <th>Cessation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>07351109</td>
+            <td>CHHABINDRANATH LAXMISH NAYAK</td>
+            <td>Designated Partner</td>
+            <td>2016-06-08</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>07511146</td>
+            <td>SARFARAZ MOHAMMADHUSAIN KAPADIA</td>
+            <td>Designated Partner</td>
+            <td>2016-06-08</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>09294626</td>
+            <td>AREEBA SARFARAZ KAPADIA</td>
+            <td>Designated Partner</td>
+            <td>2021-09-17</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>07511150</td>
+            <td>MUNIB AHMED MOHAMMADHUSAIN KAPADIA</td>
+            <td>Designated Partner</td>
+            <td>-</td>
+            <td>2021-09-17</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Tax Pulao · Futuristic Tax AI Platform · Contact: 9820231325
+  </footer>
+
+  <script>
+    function toggleSignIn() {
+      const form = document.getElementById('signinForm');
+      form.style.display = form.style.display === 'flex' ? 'none' : 'flex';
+    }
+    function login() {
+      const name = document.getElementById('username').value;
+      if (name) {
+        document.getElementById('welcome').textContent = 'Welcome, ' + name;
+        document.getElementById('signinForm').style.display = 'none';
+      }
+    }
+  function runTaxAI() {
+      const q = document.getElementById('taxInput').value;
+      document.getElementById('taxOutput').textContent = q
+        ? 'Tax AI Insight: Based on current Indian tax rules, ensure proper documentation, timely filings, and claim all eligible deductions. (Demo AI)'
+        : 'Please enter a tax-related question.';
+    }
+    function runIncomeAI() {
+      const q = document.getElementById('incomeInput').value;
+      document.getElementById('incomeOutput').textContent = q
+        ? 'Income Tax AI Result: Income will be assessed under applicable slabs. Consider deductions under 80C, 80D, and exemptions. (Demo AI)'
+        : 'Please enter income details or a question.';
+    }
+  </script>
+</body>
+</html>
+
